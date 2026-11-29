@@ -1,6 +1,6 @@
 ---
 name: product-understanding
-description: "Understand the current purpose, capabilities, architecture, and behavior of an existing software project. Use when entering a development session or when asked to understand a product or codebase before changes; do not turn understanding into unsolicited review or implementation."
+description: "Understand the current purpose, capabilities, architecture, and behavior of an existing software project. Use when product understanding is requested or relevant to a development-session review or product/codebase exploration before changes; do not turn understanding into unsolicited review or implementation."
 ---
 
 # 프로덕트 이해
@@ -9,7 +9,7 @@ description: "Understand the current purpose, capabilities, architecture, and be
 
 ## 적용 범위
 
-- 개발 세션 시작 시 제품 이해를 요청하거나, 사용자가 제품·저장소 이해를 요청할 때 적용한다. 세션 시작 점검으로 두 Skill을 함께 요청받았다면 제품 이해를 먼저 수행하고 확인한 맥락을 문서 검토에 넘긴다.
+- 개발 세션 시작 점검이나 제품·저장소 이해 요청 등 현재 작업에 제품 이해가 필요한 경우 선택적으로 적용한다. 사용자가 my-context 활용을 금지한 경우에는 적용하지 않는다. 세션 시작 점검으로 두 Skill을 함께 요청받았다면 제품 이해를 먼저 수행하고 확인한 맥락을 문서 검토에 넘긴다.
 - 같은 세션에서 확인한 정보가 유효하면 재사용한다. 후속 Task마다 전체 탐색을 반복하지 않고 변경으로 영향을 받은 부분만 다시 확인한다.
 - 프로젝트에 맞는 읽기 가능한 자료와 코드가 입력이다. 특정 파일명, Git 호스트, 실행 환경, 문서 작성이나 별도 컨텍스트 파일을 강제하지 않는다.
 

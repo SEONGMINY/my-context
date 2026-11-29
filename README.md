@@ -29,6 +29,8 @@ my-context는 두 종류의 자산을 제공해요. **개인 원칙(Knowledge)**
 | [개발 경험을 정리할 때](skills/extract-development-insights/SKILL.md) | 다른 프로젝트에도 적용 가능한 인사이트 후보를 찾아요. |
 | [지식을 등록하거나 수정할 때](skills/manage-dev-knowledge/SKILL.md) | 기존 자산을 검토하고 승인된 Git 변경·게시 절차를 따라요. |
 
+전체 자산을 확인하려면 [개인 원칙](content/personal/)과 [공통 Skill](skills/)을 둘러보거나, 연결된 MCP에서 `my-context의 chub_list를 호출해줘`라고 요청해 주세요.
+
 ## 시작하기
 
 원격 MCP에 연결하고 운영자가 허용한 계정으로 로그인해 주세요.
