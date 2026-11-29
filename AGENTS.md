@@ -4,8 +4,8 @@ my-context는 여러 프로젝트와 환경에서 개인 개발 지식과 공통
 
 ## 저장소 구성
 
-- `content/` — 개인 지식 원본과 검색 진입 파일
-- `skills/` — 공통 Skill 원본과 첨부 파일
+- `content/` — 개인 원칙 본문(`knowledge.md`)과 검색 진입점(`SKILL.md`)
+- `skills/` — 공통 작업 절차(`SKILL.md`)와 첨부 파일
 - `policies/` — 개발 작업에서 사용하는 기본 자동 참고 지침
 - `worker/` — 운영 MCP의 인증과 읽기 전용 조회
 - `scripts/` — 릴리스 빌드·검증
