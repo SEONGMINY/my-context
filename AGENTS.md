@@ -4,17 +4,13 @@ my-context는 여러 프로젝트와 환경에서 개인 개발 지식과 공통
 
 ## 저장소 구성
 
-- `content/` — 개인 지식 원본과 검색 진입 파일
-- `skills/` — 공통 Skill 원본과 첨부 파일
+- `content/` — 개인 원칙 본문(`knowledge.md`)과 검색 진입점(`SKILL.md`)
+- `skills/` — 공통 작업 절차(`SKILL.md`)와 첨부 파일
 - `policies/` — 개발 작업에서 사용하는 기본 자동 참고 지침
 - `worker/` — 운영 MCP의 인증과 읽기 전용 조회
 - `scripts/` — 릴리스 빌드·검증
 - `test/` — 인증·자산·Workflow·원격 MCP 검증 및 실사용 E2E 가이드
 - `docs/`, `README.md` — 제품·운영 문서와 사용 안내
-
-## 자산 형식
-
-개인 원칙(Knowledge)은 `content/personal/`의 `knowledge.md`에 판단 기준을 담고, `SKILL.md`는 검색·조회 진입점으로 사용한다. 공통 Skill(Workflow)은 `skills/`의 `SKILL.md` 자체에 작업 절차를 담는다. MCP에서는 둘 다 `type: skill`이며 각각 `role: knowledge`, `role: procedure`로 구분한다.
 
 ## 변경 종류별 검증
 

@@ -88,10 +88,6 @@ GitHub Actions를 사용할 수 없으면 Wrangler로 배포해 주세요.
 
 장애가 발생하면 `npm run worker -- rollback <버전-ID> --config wrangler.jsonc`를 실행해 주세요. 복구 후 [배포 확인](#배포-확인) 절차를 따라 주세요. [Worker 버전 복구](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
-## 기존 연결 갱신
-
-현재 운영 주소는 [연결 안내](MCP-USAGE.md)를 기준으로 확인해 주세요. 기존 연결의 주소가 다르면 갱신한 뒤 `chub_list`로 연결을 확인하고, 사용하지 않는 연결은 정리해 주세요.
-
 ## OAuth 파일럿
 
 1. OAuth 정책을 시험할 때는 승인된 빈 인덱스나 임시 자산을 사용해 주세요.
