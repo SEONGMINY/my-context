@@ -22,7 +22,7 @@ my-context는 원칙과 절차를 제공하고, 실제 작업과 권한 판단�
 | [요구사항과 의도가 모호할 때](content/personal/lookup-context-aware-reasoning/knowledge.md) | 필요한 질문으로 목표와 범위를 명확히 해요. |
 | [업무 흐름을 인터뷰할 때](skills/domain-storytelling/SKILL.md) | AS-IS/TO-BE 스토리를 통해 업무와 요구사항을 파악해요. |
 | [구현 방법이 고민될 때](content/personal/lookup-implementation-strategy/knowledge.md) | 기존 코드와 계약을 확인하고 구현 대안을 비교해요. |
-| [작업이 복잡해졌을 때](skills/development-workflow/SKILL.md) | Phase·의존성·완료 기준과 검증 계획을 정리해요. |
+| [여러 작업을 나누거나 조율해야 할 때](skills/development-workflow/SKILL.md) | 작업 간 의존성·완료 조건·인계 방법을 정리해요. |
 | [코드 구조가 복잡할 때](content/personal/lookup-responsibility-driven-design/knowledge.md) | 모듈의 책임과 협력 관계를 검토해요. |
 | [개발 경험을 정리할 때](skills/extract-development-insights/SKILL.md) | 다른 프로젝트에도 적용 가능한 인사이트 후보를 찾아요. |
 | [지식을 등록하거나 수정할 때](skills/manage-dev-knowledge/SKILL.md) | 기존 자산을 검토하고 승인된 Git 변경·게시 절차를 따라요. |
