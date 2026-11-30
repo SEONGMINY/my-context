@@ -1,21 +1,23 @@
 # 원격 my-context MCP 연결 및 진단
 
-my-context의 개인 원칙과 Workflow는 원격 MCP에서 검색·조회해요.
+my-context의 개인 원칙과 지식 관리·추출 Skill는 원격 MCP에서 검색·조회해요.
 
 ## 연결하기
 
 1. Codex에서 `codex mcp add my-context --url https://minylee.my-context.workers.dev/mcp`을 실행합니다.
 2. 브라우저 로그인 또는 `codex mcp login my-context`로 인증합니다.
 3. 새 에이전트 세션에서 `my-context의 chub_list를 호출해줘`로 연결을 확인합니다.
-4. `my-context 사용해서 요구사항을 인터뷰해줘` 또는 `my-context 사용해서 Phase 계획을 세워줘`처럼 자연어로 요청합니다.
+4. `my-context 사용해서 구현 대안을 비교해줘` 또는 `my-context 사용해서 개발 경험에서 인사이트를 찾아줘`처럼 자연어로 요청합니다.
 
 Codex 외 호스트에서도 원격 MCP를 연결한 뒤 명시적으로 사용을 요청할 수 있어요. 연결 방식과 도구 발견은 호스트마다 다르므로 실제 호출 여부를 확인해야 해요.
+
+공통 Native Skill의 설치와 사용은 [my-skills](https://github.com/SEONGMINY/my-skills)를 참고하세요. MCP 연결과 Native Skill 발견·실행은 독립적입니다.
 
 ## 조회와 원본 변경은 다릅니다
 
 | 목적 | 방법 |
 | --- | --- |
-| 개인 원칙·Workflow 검색 | `chub_search` |
+| 개인 원칙·지식 관리 및 추출 Skill 검색 | `chub_search` |
 | 선택한 자산의 본문·첨부 조회 | `chub_get` |
 | 게시된 전체 목록 확인 | `chub_list` |
 | 개인 지식 변경 절차 참고 | MCP의 `workflows/manage-dev-knowledge` 조회 |
@@ -26,7 +28,7 @@ Codex 외 호스트에서도 원격 MCP를 연결한 뒤 명시적으로 사용�
 
 ## 필요한 본문만 조회하기
 
-`chub_search`는 후보 자산의 ID와 설명, 리비전을 반환해요. `chub_get`은 기본적으로 진입 파일(`SKILL.md` 또는 `DOC.md`)만 반환해요. 개인 원칙의 상세 판단 기준은 `file: "knowledge.md"`로, Workflow의 추가 자료는 필요한 첨부의 상대 경로로 조회해요. 전체 파일이 필요한 경우에만 `full: true`를 사용해요.
+`chub_search`는 후보 자산의 ID와 설명, 리비전을 반환해요. `chub_get`은 기본적으로 진입 파일(`SKILL.md` 또는 `DOC.md`)만 반환해요. 개인 원칙의 상세 판단 기준은 `file: "knowledge.md"`로, 게시 Skill의 추가 자료는 필요한 첨부의 상대 경로로 조회해요. 전체 파일이 필요한 경우에만 `full: true`를 사용해요.
 
 ## 문제가 발생했을 때
 
