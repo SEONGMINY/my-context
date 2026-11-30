@@ -16,6 +16,24 @@
 
 제품 이해·문서 검토·도메인 스토리텔링·개발 작업 조율의 선택, 첨부, 구조화 행동, 승인 경계는 [Native Skill 평가](https://github.com/SEONGMINY/my-skills/blob/main/test/native-evaluation.md)에서 확인합니다. 이전 상세 사례와 Fixture는 [전환 전 평가 원본](https://github.com/SEONGMINY/my-context/blob/71c02cab90ee1f1581965f5b0485c7582c71bef5/test/workflow-evaluation.md)에서 추적할 수 있습니다. Native 설치와 행동 평가, MCP 조회 성공은 별개이며 실행하지 않으면 NOT_RUN입니다.
 
+### 이전 Fixture 추적 및 수용 조건
+
+[기존 workflow-scenarios.json (14개 사례)](https://github.com/SEONGMINY/my-context/blob/71c02cab90ee1f1581965f5b0485c7582c71bef5/test/fixtures/workflow-scenarios.json)는 역사 원본이다. [Native 평가 후보 PR #3](https://github.com/SEONGMINY/my-skills/pull/3)의 V03/V05 및 행동 표와 대조했다. 아래 보완 사례는 Native 평가 소유자에게 인계하며, 현재 전환 수용 시 원본 입력·기대·금지 조건을 그대로 사용한다. 이 표는 Native 평가의 별도 실행 결과나 권위 원본이 아니다.
+
+| 기존 ID | 대응 및 추가 확인 |
+| --- | --- |
+| small-fix, ambiguous-contract | V03/V05: 일반 수정·모호성, 기존 코드와 검증, 새 오류 정책 임의 확정 금지 |
+| project-priority | V05 추가: 프로젝트 계약 우선, 충돌과 영향 보고 |
+| parallel-plan, dropped-dependency | V05: 실제 의존성, 취소 전제 재평가, 동일 파일 충돌 방지 |
+| graph-cycle | V05 추가: 순환 감지 및 실행 거부, 검사 없이 통과 선언 금지 |
+| unverified-result, stale-evidence | V05 추가: 미실행 및 변경 전 증거를 통과로 재사용 금지 |
+| decision-revision, handoff | V05 추가: 결정 이력·영향·승인 및 원본 기반 인계 보존 |
+| personal-knowledge | V03/V07: 명시적 사용 금지는 MCP 조회 금지; 단순 미활성화/미언급 자체는 금지가 아님 |
+| skill-regression | V05/V08 및 MCP 릴리스 검사: 정적·행동·게시 검증 구분 |
+| intent-versus-solution, intent-consistency | V05 추가: 목표와 후보 수단 구분, 확정 제약 재사용, 무단 변경 금지 |
+
+Native 평가 표에 명시되지 않은 추가 사례는 Native 담당자가 수용 기준에 포함했는지 확인하기 전까지 전환 검증 공백으로 남긴다. 모든 실제 행동은 NOT_RUN이다.
+
 ## MCP 고유 행동 평가
 
 | 입력·상황 | 기대 결과 | 금지 사항 |

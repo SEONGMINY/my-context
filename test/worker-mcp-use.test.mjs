@@ -98,6 +98,9 @@ test('읽기 전용 MCP에서 잘못된 항목·경로는 오류를 반환한다
   // then: 읽기 전용 도구만 제공하며 없는 자산과 잘못된 경로는 실패
   assert.equal(missing.isError, true);
   assert.equal(parent.isError, true);
+  const absent = await callTool('chub_get', { id: attachmentId, file: 'missing.md' });
+  assert.equal(absent.isError, true);
+  assert.equal(parsed(absent).error, 'File not found: missing.md');
 });
 
 test('인사이트 Skill과 독립 원칙을 게시하면 > 별도 Skill 호출 없이 MCP로 조회된다', async () => {
@@ -109,6 +112,8 @@ test('인사이트 Skill과 독립 원칙을 게시하면 > 별도 Skill 호출 
     'implementation-strategy', 'execution-strategy',
     'roadmap-planning', 'context-aware-reasoning',
     'risk-management', 'preventive-engineering',
+    'clear-explanation-visualization', 'code-clarity', 'evidence-driven-improvement',
+    'responsibility-driven-design', 'testing-principles',
   ];
   for (const slug of slugs) {
     const id = 'personal/lookup-' + slug;
@@ -276,8 +281,7 @@ test('mixed discovery surfaces Korean and English matches and keeps exact IDs fi
   assert.deepEqual(await searchIds('기존 인터페이스 재사용', 1), [implementationId]);
   assert.deepEqual(await searchIds(skillId, 1), [skillId]);
   const mixed = await searchIds('retrospective 기존 인터페이스 재사용', 10);
-  assert.ok(mixed.includes(implementationId));
-  assert.ok(mixed.includes(skillId));
+  assert.deepEqual(mixed.slice(0, 2), [implementationId, skillId]);
 });
 
 test('mixed discovery prioritizes a full asset name over generic matches', async () => {
@@ -290,6 +294,10 @@ test('mixed discovery prioritizes a full asset name over generic matches', async
     const { results } = parsed(await callTool('chub_search', { query, limit: 1 }));
     assert.equal(results[0]?.id, expected, query);
   }
+  const accidental = parsed(await callTool('chub_search', {
+    query: 'xExtract Development Insights 기존 인터페이스 재사용', limit: 1,
+  }));
+  assert.equal(accidental.results[0]?.id, attachmentId);
 });
 
 test('Korean discovery accepts canonically equivalent Unicode queries', async () => {
