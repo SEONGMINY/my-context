@@ -8,7 +8,9 @@ import release from '../.generated/worker/release.json' with { type: 'json' };
 const resource = 'https://fixture.workers.dev/mcp';
 const token = 'fixture-read-only-mcp-token';
 const env = { MY_CONTEXT_MCP_TOKEN: token };
-const skillId = 'workflows/development-workflow';
+const skillId = 'workflows/extract-development-insights';
+const attachmentId = 'personal/lookup-implementation-strategy';
+const removedSlugs = ['product-understanding', 'documentation-review', 'domain-storytelling', 'development-workflow'];
 
 // Node and Workers expose constant-time comparison through different crypto APIs.
 if (!crypto.subtle.timingSafeEqual) {
@@ -41,25 +43,25 @@ function parsed(result) {
   return JSON.parse(result.content[0].text);
 }
 
-test('MCP에서 개발 Workflow를 조회하면 > 게시된 본문과 참조 계약을 읽는다', async () => {
-  // given: 실제 Worker 릴리스에는 개발 Workflow가 포함되어 있음
+test('MCP에서 유지 대상 Skill 및 개인 원칙의 본문과 첨부를 조회한다', async () => {
   assert.match(release.sha, /^[0-9a-f]{40}$/);
-  assert.ok(release.entries.some((entry) => entry.id === skillId));
-
-  // when: 게시된 Workflow를 기존 읽기 전용 MCP 도구로 조회
-  const discovered = parsed(await callTool('chub_search', { query: 'development-workflow' }));
-  assert.equal(discovered.revision, release.sha);
-  const discoveredId = discovered.results.find(({ id }) => id === skillId)?.id;
-  assert.equal(discoveredId, skillId);
-  const skill = await callTool('chub_get', { id: discoveredId });
-  const contracts = await callTool('chub_get', { id: discoveredId, file: 'references/contracts.md' });
-
-  // then: Skill과 상대 참조를 실제 읽고, 해당 릴리스 리비전을 확인
-  assert.equal(skill.isError, undefined);
-  assert.match(skill.content[0].text, /# 개발 작업 절차/);
-  assert.doesNotMatch(skill.content[0].text, /# FILE: references\/contracts\.md/);
-  assert.doesNotMatch(skill.content[0].text, /# 개발 작업 절차의 공통 계약/);
-  assert.match(contracts.content[0].text, /# 개발 작업 절차의 공통 계약/);
+  for (const id of [skillId, attachmentId]) {
+    const found = parsed(await callTool('chub_search', { query: id, limit: 1 }));
+    assert.equal(found.revision, release.sha);
+    assert.equal(found.results[0]?.id, id);
+    const main = await callTool('chub_get', { id, revision: found.revision });
+    assert.equal(main.isError, undefined);
+    assert.doesNotMatch(main.content[0].text, /# FILE:/);
+    if (id === skillId) assert.match(main.content[0].text, /# 개발 경험에서 판단 원칙 추출/);
+    else {
+      assert.match(main.content[0].text, /name: lookup-implementation-strategy/);
+      const attachment = await callTool('chub_get', { id, file: 'knowledge.md', revision: found.revision });
+      assert.equal(attachment.isError, undefined);
+      assert.match(attachment.content[0].text, /판단 원칙/);
+      assert.notEqual(main.content[0].text, attachment.content[0].text);
+      assert.deepEqual(found.results[0].files.sort(), ['SKILL.md', 'knowledge.md'].sort());
+    }
+  }
   assert.equal(parsed(await callTool('chub_list', {})).revision, release.sha);
 });
 
@@ -74,13 +76,13 @@ test('전체 조회를 명시하면 > 첨부를 포함하되 기본 조회 안�
   assert.match(get.inputSchema.properties.full.description, /Defaults to false/);
 
   // when: 기존 전체 조회를 명시적으로 선택
-  const all = await callTool('chub_get', { id: skillId, full: true });
+  const all = await callTool('chub_get', { id: attachmentId, full: true });
 
   // then: 기존 응답 형식과 첨부 조회 동작이 보존된다
   assert.equal(all.isError, undefined);
   assert.match(all.content[0].text, /# FILE: SKILL.md/);
-  assert.match(all.content[0].text, /# FILE: references\/contracts\.md/);
-  assert.match(all.content[0].text, /# 개발 작업 절차의 공통 계약/);
+  assert.match(all.content[0].text, /# FILE: knowledge\.md/);
+  assert.match(all.content[0].text, /판단 원칙/);
 });
 
 test('읽기 전용 MCP에서 잘못된 항목·경로는 오류를 반환한다', async () => {
@@ -91,7 +93,7 @@ test('읽기 전용 MCP에서 잘못된 항목·경로는 오류를 반환한다
   const result = await response.json();
   assert.deepEqual(result.result.tools.map(({ name }) => name).sort(), ['chub_get', 'chub_list', 'chub_search']);
   const missing = await callTool('chub_get', { id: 'workflows/unpublished-workflow' });
-  const parent = await callTool('chub_get', { id: skillId, file: '../SKILL.md' });
+  const parent = await callTool('chub_get', { id: attachmentId, file: '../SKILL.md' });
 
   // then: 읽기 전용 도구만 제공하며 없는 자산과 잘못된 경로는 실패
   assert.equal(missing.isError, true);
@@ -165,21 +167,26 @@ test('관리 Skill은 MCP로 조회할 수 있고 원본 변경 도구는 노출
 });
 
 
-test('신규 범용 Skill 두 개를 원격 MCP에서 검색하고 독립 본문으로 조회한다', async () => {
-  for (const [slug, heading] of [
-    ['product-understanding', '# 프로덕트 이해'],
-    ['documentation-review', '# 프로덕트 문서 검토'],
-  ]) {
+test('이전 대상 네 Skill은 릴리스, 목록, 검색, 정확한 ID 조회에서 제외된다', async () => {
+  const expected = ['workflows/extract-development-insights', 'workflows/manage-dev-knowledge'];
+  const listing = parsed(await callTool('chub_list', { limit: 500 }));
+  assert.equal(listing.revision, release.sha);
+  assert.equal(listing.showing, listing.total);
+  assert.deepEqual(listing.entries.map(e => e.id).sort(), release.entries.map(e => e.id).sort());
+  assert.deepEqual(release.entries.filter(e => e.id.startsWith('workflows/')).map(e => e.id).sort(), expected.sort());
+  for (const slug of removedSlugs) {
     const id = 'workflows/' + slug;
-    assert.ok(release.entries.some((entry) => entry.id === id), id);
-    const found = parsed(await callTool('chub_search', { query: id, limit: 2 }));
-    assert.ok(found.results.some((entry) => entry.id === id), id);
-    const fetched = await callTool('chub_get', { id, revision: found.revision });
-    assert.equal(fetched.isError, undefined);
-    assert.ok(fetched.content[0].text.includes(heading), id);
+    assert.ok(!release.entries.some(e => e.id === id), id);
+    assert.ok(!listing.entries.some(e => e.id === id), id);
+    for (const query of [id, slug, slug.replaceAll('-', ' '), slug + ' 요구사항 검토']) {
+      const found = parsed(await callTool('chub_search', { query, limit: 100 }));
+      assert.equal(found.revision, release.sha);
+      assert.ok(!found.results.some(e => e.id === id), query);
+    }
+    const missing = await callTool('chub_get', { id, revision: listing.revision });
+    assert.equal(missing.isError, true);
+    assert.equal(parsed(missing).error, 'Entry not found: ' + id);
   }
-  const tools = (await (await call('tools/list', {})).json()).result.tools;
-  assert.deepEqual(tools.map(({ name }) => name).sort(), ['chub_get', 'chub_list', 'chub_search']);
 });
 
 test('MCP 인증 없이 지침을 요청하면 > Skill 본문이 노출되지 않는다', async () => {
@@ -262,33 +269,27 @@ test('discovery distinguishes judgment from procedure and guards release consist
   assert.equal(parsed(stale).available, release.sha);
 });
 
-test('mixed discovery surfaces strong Korean matches alongside BM25 and keeps exact IDs first', async () => {
+test('mixed discovery surfaces Korean and English matches and keeps exact IDs first', async () => {
   const searchIds = async (query, limit) =>
     parsed(await callTool('chub_search', { query, limit })).results.map(({ id }) => id);
-
   const implementationId = 'personal/lookup-implementation-strategy';
-  assert.deepEqual(await searchIds('workflow', 1), [skillId]);
-  assert.deepEqual(await searchIds('workflow 인터페이스', 1), [skillId]);
   assert.deepEqual(await searchIds('기존 인터페이스 재사용', 1), [implementationId]);
-  assert.deepEqual(await searchIds('workflow 기존 인터페이스 재사용', 2), [implementationId, skillId]);
   assert.deepEqual(await searchIds(skillId, 1), [skillId]);
+  const mixed = await searchIds('retrospective 기존 인터페이스 재사용', 10);
+  assert.ok(mixed.includes(implementationId));
+  assert.ok(mixed.includes(skillId));
 });
 
 test('mixed discovery prioritizes a full asset name over generic matches', async () => {
   const cases = [
-    ['Domain Storytelling 요구사항 검토', 'workflows/domain-storytelling'],
+    ['Extract Development Insights 요구사항 검토', skillId],
     ['Execution Strategy를 병렬 실행 판단에 활용', 'personal/lookup-execution-strategy'],
-    ['workflows/domain-storytelling 요구사항 검토', 'workflows/domain-storytelling'],
+    [skillId + ' 요구사항 검토', skillId],
   ];
   for (const [query, expected] of cases) {
     const { results } = parsed(await callTool('chub_search', { query, limit: 1 }));
     assert.equal(results[0]?.id, expected, query);
   }
-  // A partial accidental prefix is not an exact asset name.
-  const accidental = parsed(await callTool('chub_search', {
-    query: 'xDomain Storytelling 요구사항 검토', limit: 1,
-  }));
-  assert.notEqual(accidental.results[0]?.id, 'workflows/domain-storytelling');
 });
 
 test('Korean discovery accepts canonically equivalent Unicode queries', async () => {
