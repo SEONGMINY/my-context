@@ -1,9 +1,9 @@
 ---
 name: lookup-responsibility-driven-design
-description: "Personal design principles for allocating responsibilities, ownership of rules, component autonomy, collaboration boundaries, cohesion and coupling without imposing object-oriented patterns."
+description: "Personal design principles for allocating responsibilities, ownership of rules, component autonomy, collaboration boundaries, cohesion, coupling and dependency direction between tools and their targets without imposing object-oriented patterns."
 metadata:
   source: community
-  tags: "responsibility driven design, object collaboration, cohesion, coupling, domain rules, module boundaries"
+  tags: "responsibility driven design, object collaboration, cohesion, coupling, domain rules, module boundaries, dependency direction"
 ---
 
 # 책임 중심 설계 원칙 조회
