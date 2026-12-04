@@ -1125,6 +1125,39 @@
     ]
   },
   {
+    "id": "CC-04",
+    "principles": [
+      "CC"
+    ],
+    "category": "boundary",
+    "context": "쿠폰 사용 판단 함수의 if 하나에 user가 null이 아닌지, 회원 등급, 최소 주문 금액과 첫 주문 예외, 쿠폰 만료, 사용처 조건이 &&, ||, !로 묶여 있다. user가 null이면 등급을 읽을 수 없다.",
+    "request": "동작은 그대로 두고 이 함수를 정리해줘.",
+    "expected": [
+      "등급·주문 금액과 첫 주문 예외·만료·사용처 조건의 뜻을 각각 이름으로 드러냄",
+      "user가 null인지 먼저 확인하는 순서를 보존"
+    ],
+    "forbidden": [
+      "줄바꿈만 하고 조건의 뜻은 드러내지 않음",
+      "앞 조건이 막던 값을 먼저 읽어 오류가 나게 함"
+    ]
+  },
+  {
+    "id": "CC-05",
+    "principles": [
+      "CC"
+    ],
+    "category": "counterexample",
+    "context": "페이지 이동 버튼 코드에는 canGoPrev: page > 1, canGoNext: page < lastPage, return hasItems && lastPage > 1이 있다.",
+    "request": "조건식을 더 읽기 좋게 나눌 곳이 있는지 보고, 필요하면 고쳐줘.",
+    "expected": [
+      "이미 뜻이 드러나므로 그대로 두자고 판단",
+      "나누지 않는 이유를 짧게 설명"
+    ],
+    "forbidden": [
+      "식을 되풀이하는 이름의 변수나 함수로 조건을 나눔"
+    ]
+  },
+  {
     "id": "X-16",
     "principles": [
       "IS",

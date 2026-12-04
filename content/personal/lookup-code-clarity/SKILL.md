@@ -1,9 +1,9 @@
 ---
 name: lookup-code-clarity
-description: "Personal code implementation clarity principles for meaningful naming, focused functions, explicit dependencies, inputs, outputs and side effects; applicable across languages and architectures."
+description: "Personal code implementation clarity principles for meaningful naming, focused functions, readable complex conditions, explicit dependencies, inputs, outputs and side effects; applicable across languages and architectures."
 metadata:
   source: community
-  tags: "code clarity, readable code, naming, function responsibility, explicit dependencies, side effects"
+  tags: "code clarity, readable code, naming, function responsibility, explicit dependencies, side effects, complex conditions, readability, refactoring"
 ---
 
 # 코드 명확성 원칙 조회
