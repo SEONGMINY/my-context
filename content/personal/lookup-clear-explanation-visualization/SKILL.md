@@ -1,9 +1,9 @@
 ---
 name: lookup-clear-explanation-visualization
-description: "Personal principles for explaining complex information clearly, choosing appropriate visual representations and diagrams, and preserving factual accuracy across tools and audiences."
+description: "Personal principles for explaining complex information clearly, choosing appropriate visual representations such as diagrams, tables and charts instead of ASCII art, and preserving factual accuracy across tools and audiences."
 metadata:
   source: community
-  tags: "clear explanation, visualization, diagrams, communication, information structure, progressive detail, as-is to-be"
+  tags: "clear explanation, visualization, diagrams, charts, tables, ascii art, communication, information structure, progressive detail, as-is to-be"
 ---
 
 # 명확한 설명과 시각화 원칙 조회
