@@ -19,7 +19,7 @@
 | --- | --- |
 | 안내 문서 | 상대 링크, 코드와 설명의 정합성. Worker 기능 변경으로 간주하지 않음 |
 | 개인 원칙 | 자산 무결성 및 필요 시 [원칙 행동 평가](../test/principle-evaluation.md) |
-| 공통 Skill·정책 | 게시 계약, 권한 경계 및 필요 시 [Workflow E2E](../test/workflow-evaluation.md) |
+| 지식 관리·추출 Skill·정책 | 게시 계약, 권한 경계 및 필요 시 [Workflow E2E](../test/workflow-evaluation.md) |
 | Worker·릴리스 | 인증·MCP·릴리스 검증과 배포 후 실제 `revision` 확인 |
 
 구체적인 실행 명령과 CI 범위는 [워크플로](../.github/workflows/worker.yml)와 [AGENTS.md](../AGENTS.md)를 확인한다. **CI 통과는 에이전트 행동 검증이나 운영 배포 완료를 뜻하지 않는다.**
@@ -28,7 +28,7 @@
 
 운영 배포 대상은 Cloudflare Worker예요. `publish-release.mjs`·`serve-release.mjs`·`serve.mjs`는 `verify-release.mjs`에서 검증하는 격리된 로컬 HTTP 릴리스 경로이며, 일반 자산 조회나 운영 배포 절차가 아니에요.
 
-워크플로는 배포할 **Git 커밋**에서 자산을 읽어요. `content/`에서는 `SKILL.md` 또는 `DOC.md` 진입 파일이 있는 자산을, `skills/`에서는 [게시 목록](../publish-skills.json)에 지정한 Skill만 첨부와 함께 게시해요. 공통 Skill을 추가할 때 원격 게시를 의도한 경우에만 목록에 이름을 추가해 주세요. 필수 첨부 참조는 해당 자산 내부에서 조회할 수 있어야 해요. 외부 출처는 명시적인 URL로 구분해 주세요.
+워크플로는 배포할 **Git 커밋**에서 자산을 읽어요. `content/`에서는 `SKILL.md` 또는 `DOC.md` 진입 파일이 있는 자산을, `skills/`에서는 [게시 목록](../publish-skills.json)에 지정한 Skill만 첨부와 함께 게시해요. Skill을 추가할 때 원격 게시를 의도한 경우에만 목록에 이름을 추가해 주세요. 필수 첨부 참조는 해당 자산 내부에서 조회할 수 있어야 해요. 외부 출처는 명시적인 URL로 구분해 주세요.
 
 배포 전에 `npm run worker -- deployments list --config wrangler.jsonc`로 정상 버전 ID를 기록해 주세요.
 
@@ -43,12 +43,16 @@
 
 조건이 충족되고 검증을 통과하면 [워크플로](../.github/workflows/worker.yml)가 선택한 커밋을 배포해요. **Validate Worker 성공만으로 운영 배포를 완료했다고 판단하지 마세요.**
 
+Native Skill 이전에 따른 제거는 실제 사용 중인 호스트의 Native 검증 및 별도 전환 승인 후에만 머지하고 배포해요. Draft PR이나 CI 성공은 승인으로 간주하지 않아요.
+
 ### 배포 확인
 
 1. GitHub Actions에서 **Deploy production Worker** Job이 `success`인지 확인해 주세요. `skipped`는 배포 완료가 아니에요.
 2. 운영 MCP에 로그인해 `chub_list`를 호출해 주세요.
 3. 응답에 `revision`이 있다면 **의도한 배포 커밋 SHA와 일치**하는지 확인해 주세요. 값이 없으면 이전 Worker일 수 있으므로 최신 버전 반영을 확인했다고 주장하지 마세요.
 4. 새 자산을 게시했다면 `chub_search`로 검색하고 `chub_get`으로 본문 및 필요한 첨부 파일을 조회해 주세요.
+
+5. Native 전환 릴리스라면 네 이전 ID (`workflows/product-understanding`, `workflows/documentation-review`, `workflows/domain-storytelling`, `workflows/development-workflow`)가 목록·검색에 없고 정확한 ID 조회가 실패하는지 확인해 주세요. 유지 대상 두 Skill과 개인 원칙 본문·첨부도 확인해 주세요.
 
 ### 배포·조회 문제 진단
 

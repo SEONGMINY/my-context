@@ -10,7 +10,16 @@ test('현재 유지보수 Markdown 문서의 상대 링크를 확인하면 > 파
   const root = fileURLToPath(new URL('..', import.meta.url));
   const docs = listMarkdownDocuments(root);
   assert.ok(docs.includes(join(root, 'AGENTS.md')));
-  assert.ok(docs.includes(join(root, 'skills/development-workflow/SKILL.md')));
+  for (const path of [
+    'skills/extract-development-insights/SKILL.md',
+    'skills/manage-dev-knowledge/SKILL.md',
+    'content/personal/lookup-implementation-strategy/SKILL.md',
+    'content/personal/lookup-implementation-strategy/knowledge.md',
+    'policies/asset-usage.md',
+    'test/workflow-evaluation.md',
+  ]) {
+    assert.ok(docs.includes(join(root, path)), 'Missing maintained document: ' + path);
+  }
   assert.ok(docs.includes(join(root, 'docs/DEPLOYMENT.md')));
   assert.deepEqual(checkMarkdownLinks(docs), []);
 });

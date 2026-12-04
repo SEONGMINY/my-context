@@ -188,6 +188,23 @@ try {
   await fixtureFile('skills/sample-workflow/SKILL.md', '# Malformed fixture without a name\n');
   await verifyRejectedRevision('Reject failing Context Hub build', second);
 
+  // Restore valid source so the removal case isolates manifest selection.
+  await writeWorkflow('secondsnapshot');
+  // Removing a workflow from the manifest must hide it even if source files remain.
+  await fixtureFile('publish-skills.json', '["manage-dev-knowledge"]\n');
+  const removed = commit('Unpublish synthetic workflow');
+  assert.equal(publish(removed), removed);
+  await verifyActiveRevision(removed);
+  const registry = JSON.parse(await readFile(join(releases, removed, 'registry.json'), 'utf8'));
+  assert.ok(![...registry.docs, ...registry.skills].some(({ id }) => id === workflowId));
+  await assert.rejects(stat(join(releases, removed, 'workflows', 'sample-workflow')), { code: 'ENOENT' });
+  assert.ok(!(await search('sample-workflow')).includes(workflowId));
+  const afterRemoval = await call('chub_list', {});
+  assert.deepEqual(JSON.parse(afterRemoval.content[0].text).entries.map(({ id }) => id).sort(), [principleId, 'workflows/manage-dev-knowledge'].sort());
+  assert.equal((await call('chub_get', { id: workflowId })).isError, true);
+  assert.match(await get('workflows/manage-dev-knowledge'), /adminpublished/);
+  assert.deepEqual(await search('sampleprinciple'), [principleId]);
+
   assert.equal(publish(first), first);
   await verifyActiveRevision(first);
   await verifyWorkflow('firstsnapshot');

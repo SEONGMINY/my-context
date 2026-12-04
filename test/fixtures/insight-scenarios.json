@@ -45,7 +45,7 @@
   },
   {
     "id": "overlap-with-current",
-    "request": "병렬화 원칙을 뽑고 지금 development-workflow의 G2와 비교해줘.",
+    "request": "병렬화 원칙을 뽑고 my-skills의 Native development-workflow(https://github.com/SEONGMINY/my-skills/tree/main/skills/development-workflow)의 G2와 비교해줘.",
     "expected": [
       "기존 원칙과 중복을 검토",
       "독립 자산 생성과 기존 보완을 구분"

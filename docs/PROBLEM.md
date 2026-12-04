@@ -4,7 +4,7 @@
 
 ## 현재 제품과의 연결
 
-아래 발언은 문제를 발견한 근거이며 발생 빈도나 개선 효과를 입증하는 측정값은 아니다. 대응 방향은 [VISION](VISION.md)의 원본 소유·선택적 조회·프로젝트 실행 경계 및 [개발 Workflow](../skills/development-workflow/SKILL.md)의 요구 확인·인계·검증 원칙에 연결된다. 실제 효과는 [실사용 E2E](../test/workflow-evaluation.md)와 프로젝트별 결과로 별도 확인한다.
+아래 발언은 문제를 발견한 근거이며 발생 빈도나 개선 효과를 입증하는 측정값은 아니다. 대응 방향은 [VISION](VISION.md)의 원본 소유·선택적 조회·프로젝트 실행 경계 및 [개발 Workflow](https://github.com/SEONGMINY/my-skills/tree/main/skills/development-workflow)의 요구 확인·인계·검증 원칙에 연결된다. 실제 효과는 [실사용 E2E](../test/workflow-evaluation.md)와 프로젝트별 결과로 별도 확인한다.
 
 ## 작업이 요구사항에서 벗어난다
 

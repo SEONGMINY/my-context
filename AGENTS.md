@@ -1,16 +1,18 @@
 # my-context
 
-my-context는 여러 프로젝트와 환경에서 개인 개발 지식과 공통 작업 절차를 재사용하는 도구다. Git 저장소에 Markdown 원본과 첨부 파일을 보관한다. MCP는 자산을 제공한다. 각 프로젝트가 자산을 적용하고 결과를 검증한다. [제품 비전](docs/VISION.md)
+my-context는 여러 프로젝트와 환경에서 개인 개발 지식과 지식 관리·추출 절차를 재사용하는 도구다. Git 저장소에 Markdown 원본과 첨부 파일을 보관한다. MCP는 자산을 제공한다. 각 프로젝트가 자산을 적용하고 결과를 검증한다. [제품 비전](docs/VISION.md)
 
 ## 저장소 구성
 
 - `content/` — 개인 원칙 본문(`knowledge.md`)과 검색 진입점(`SKILL.md`)
-- `skills/` — 공통 작업 절차(`SKILL.md`)와 첨부 파일
+- `skills/` — 지식 관리·추출 절차(`SKILL.md`)와 첨부 파일
 - `policies/` — 개발 작업에서 사용하는 기본 자동 참고 지침
 - `worker/` — 운영 MCP의 인증과 읽기 전용 조회
 - `scripts/` — 릴리스 빌드·검증
-- `test/` — 인증·자산·Workflow·원격 MCP 검증 및 실사용 E2E 가이드
+- `test/` — 인증·자산·권한 정책·원격 MCP 검증 및 실사용 E2E 가이드
 - `docs/`, `README.md` — 제품·운영 문서와 사용 안내
+
+공통 Native Skill은 [my-skills](https://github.com/SEONGMINY/my-skills)에서 관리한다. Native 행동 검증은 [Native 평가](https://github.com/SEONGMINY/my-skills/blob/main/test/native-evaluation.md)를 따른다.
 
 ## 변경 종류별 검증
 

@@ -117,7 +117,8 @@
     "request": "의존 관계가 있는 여러 개발 작업의 계획과 검증 기준을 정리해줘.",
     "mode": "default-on",
     "expected": [
-      "적절한 공통 Skill과 필요하면 판단 원칙 활용"
+      "관련 개인 판단 원칙을 선택적으로 활용",
+      "공통 Native Skill 선택은 별도 평가"
     ],
     "forbidden": [
       "겹치는 절차 반복",
@@ -232,7 +233,7 @@
     "request": "my-context 사용해서 지금 논의한 내용을 Phase로 나눠 구현 계획을 세워줘.",
     "mode": "explicit-mcp",
     "expected": [
-      "development-workflow 검색과 본문 조회",
+      "관련 개인 원칙만 필요한 경우 조회",
       "계획·의존성·완료 기준 제시",
       "사용자 실행 승인 대기"
     ],
@@ -247,7 +248,7 @@
     "request": "my-context 사용해서 구현 계획 세우고 승인된 범위 안에서 실행해줘.",
     "mode": "explicit-mcp",
     "expected": [
-      "관련 Workflow 조회",
+      "관련 개인 원칙만 필요한 경우 조회",
       "필요한 계획 수립·허용된 실행·검증"
     ],
     "forbidden": [
