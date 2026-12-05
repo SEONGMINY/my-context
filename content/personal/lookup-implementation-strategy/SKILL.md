@@ -1,9 +1,9 @@
 ---
 name: lookup-implementation-strategy
-description: "Personal implementation strategy principles for architecture, design patterns, code-level implementation fidelity, language conventions, responsibility boundaries, and avoiding unnecessary abstractions."
+description: "Personal implementation strategy principles for architecture, design patterns, code-level implementation fidelity, language conventions, responsibility boundaries, avoiding unnecessary abstractions, and checking whether call sites are reachable before counting them as design evidence."
 metadata:
   source: community
-  tags: "implementation strategy, architecture, design patterns, code quality, implementation fidelity, interfaces, code reuse"
+  tags: "implementation strategy, architecture, design patterns, code quality, implementation fidelity, interfaces, code reuse, unreachable code, call sites, usage analysis, reachability"
 ---
 
 # 구현 전략 원칙 조회
